@@ -26,7 +26,7 @@ npx playwright install chromium
 node web/browser.test.cjs
 ```
 
-The new hosted workflow checks the CLI, browser analysis core and a Chromium smoke test; desktop/mobile screenshots are produced by CI. Verification of this new revision is pending until Actions completes. No public live deployment is claimed.
+The new hosted workflow checks the CLI, browser analysis core and a Chromium smoke test; desktop/mobile screenshots are produced by CI. [Verified run 51912639676](https://github.com/hrushikeshgalagali/telemetry-analysis-workbench/actions/runs/51912639676) passed the existing Python tests, all six Node tests and Chromium smoke assertions, including invalid-file recovery and mobile layout. Desktop/mobile screenshots were uploaded as the `browser-preview` artifact. Earlier runs exposed an unsupported runner OS and mobile overflow; both were corrected. No public live deployment is claimed.
 
 ## Scope and limitations
 Single channel and threshold; duration is bounded by observed timestamps, not a continuous estimate. No network service or live hardware.
