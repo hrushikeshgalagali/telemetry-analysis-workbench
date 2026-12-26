@@ -1,0 +1,7 @@
+test_event (test_analyze.Tests.test_event) ... ok
+test_nan_and_order (test_analyze.Tests.test_nan_and_order) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+OK
