@@ -15,6 +15,19 @@ python analyze.py example.csv --limit 30 --output report.html
 python -m unittest -v
 ```
 
+## Browser workbench
+
+Open `web/index.html` in a modern browser directly from a cloned repository, or serve the folder with `python -m http.server 8000 --directory web` and visit `http://localhost:8000`. No backend or data uploads. The built-in synthetic sample matches `example.csv`; select a numeric `time_s,value` capture and adjust the upper threshold. The chart, metrics and open/closed excursion table update together. Browser input is limited to 2 MB and 50,000 numeric samples (no quoted fields or other CSV dialects).
+
+```sh
+node --test web/core.test.js
+npm install --no-save --no-package-lock playwright@1.51.1
+npx playwright install chromium
+node web/browser.test.cjs
+```
+
+The new hosted workflow checks the CLI, browser analysis core and a Chromium smoke test; desktop/mobile screenshots are produced by CI. Verification of this new revision is pending until Actions completes. No public live deployment is claimed.
+
 ## Scope and limitations
 Single channel and threshold; duration is bounded by observed timestamps, not a continuous estimate. No network service or live hardware.
 
